@@ -1,0 +1,45 @@
+{
+  "type": "lemonattack:shaped_components",
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "L": {
+      "item": "lemonattack:lemon"
+    },
+    "T": {
+      "components": {
+        "contains": [
+          {
+            "minecraft:potion_contents": {
+              "potion": "lemonattack:sour"
+            }
+          },
+          {
+            "minecraft:potion_contents": {
+              "potion": "lemonattack:long_sour"
+            }
+          },
+          {
+            "minecraft:potion_contents": {
+              "potion": "lemonattack:strong_sour"
+            }
+          }
+        ]
+      },
+      "items": "minecraft:potion"
+    }
+  },
+  "pattern": [
+    " T ",
+    "LDL",
+    " L "
+  ],
+  "remaining": {
+    "T": "minecraft:glass_bottle"
+  },
+  "result": {
+    "count": 3,
+    "id": "lemonattack:strong_sour_lemon"
+  }
+}

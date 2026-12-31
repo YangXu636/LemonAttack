@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "package": "top.xuyangjerry.mcmod.lemonattack.neoforge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ServerPlaceRecipeMixin"
+  ],
+  "client": [
+    "ItemRendererMixin",
+    "ModelPartCubeMixin",
+    "RecipeCollectionMixin",
+    "HumanoidArmorLayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
