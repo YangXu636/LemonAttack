@@ -1,5 +1,11 @@
 package top.xuyangjerry.mcmod.lemonattack.neoforge;
 
+import top.xuyangjerry.mcmod.lemonattack.neoforge.world.SilkPaths;
+import top.xuyangjerry.mcmod.lemonattack.neoforge.world.SilkSurface;
+import top.xuyangjerry.mcmod.lemonattack.neoforge.world.SilkPose;
+import top.xuyangjerry.mcmod.lemonattack.neoforge.world.SilkPlacement;
+import top.xuyangjerry.mcmod.lemonattack.neoforge.world.SilkFolds;
+import top.xuyangjerry.mcmod.lemonattack.neoforge.world.SilkLocate;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -30,6 +36,14 @@ public class LemonAttack {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public LemonAttack(IEventBus modEventBus, ModContainer modContainer) {
+        SilkPaths.TYPES.register(modEventBus);
+        modEventBus.addListener(SilkPose::register);
+        NeoForge.EVENT_BUS.addListener(SilkSurface::load);
+        NeoForge.EVENT_BUS.addListener(SilkPose::login);
+        NeoForge.EVENT_BUS.addListener(SilkPlacement::onPlace);
+        NeoForge.EVENT_BUS.addListener(SilkFolds::tick);
+        NeoForge.EVENT_BUS.addListener(SilkFolds::serverTick);
+        NeoForge.EVENT_BUS.addListener(SilkLocate::register);
         ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModEffects.MOB_EFFECTS.register(modEventBus);

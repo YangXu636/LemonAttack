@@ -1,0 +1,11 @@
+{
+  "type": "lemonattack:silk",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "lemonattack:silk",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "lemonattack:silk"
+    }
+  }
+}

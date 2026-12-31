@@ -1,6 +1,9 @@
 package top.xuyangjerry.mcmod.lemonattack.neoforge;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
+import top.xuyangjerry.mcmod.lemonattack.neoforge.client.SilkSky;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -33,6 +36,11 @@ public class LemonAttackClient {
         NeoForge.EVENT_BUS.addListener(GrimaceClientEvents::onClientTick);
         // 酸味锻造：tooltip 灰色小字
         NeoForge.EVENT_BUS.addListener(AcidForgedTooltip::onItemTooltip);
+    }
+
+    @SubscribeEvent
+    static void registerSilkSky(RegisterDimensionSpecialEffectsEvent event) {
+        event.register(ResourceLocation.fromNamespaceAndPath(LemonAttack.MODID,"silk"),new SilkSky());
     }
 
     @SubscribeEvent
